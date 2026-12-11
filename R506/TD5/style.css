@@ -1,0 +1,132 @@
+:root {
+  --bg-dark: #111827;
+  --glass-bg: rgba(17, 24, 39, 0.72);
+  --primary: #2563eb;
+  --accent: #10b981;
+  --text-light: #f9fafb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Zone AR (55% de l'écran) */
+#ar-container {
+  position: relative;
+  height: 55%;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+#camera-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+#three-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* HUD */
+#hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.badge {
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#hud-controls {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn.primary { background: var(--primary); }
+.btn.accent { background: var(--accent); }
+.btn.listening { background: #ef4444; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+#sim-bar {
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  background: var(--glass-bg);
+  padding: 5px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+#sim-heading {
+  flex: 1;
+}
+
+/* Zone Carte (45% de l'écran) */
+#map-container {
+  height: 45%;
+  width: 100%;
+  border-top: 2px solid #374151;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}

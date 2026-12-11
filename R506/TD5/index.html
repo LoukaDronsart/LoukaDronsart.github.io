@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GeoCompass AR 3D - Projet IA</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ZONE HAUTE : Caméra AR + Boussole 3D -->
+  <section id="ar-container">
+    <video id="camera-feed" autoplay playsinline muted></video>
+    <div id="three-container"></div>
+
+    <!-- HUD (Affichage tête haute) -->
+    <div id="hud-top">
+      <div class="badge">Cap : <span id="heading-val">0°</span></div>
+      <div class="badge">Distance : <span id="distance-val">-- m</span></div>
+      <div class="badge" id="target-name">Cible : Cliquez sur la carte</div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div id="hud-controls">
+      <button id="btn-sensors" class="btn primary">Activer Capteurs / AR</button>
+      <button id="btn-voice" class="btn accent">🎤 Commande Vocale</button>
+    </div>
+
+    <!-- Mode Simulation (pratique sur PC) -->
+    <div id="sim-bar">
+      <label for="sim-heading">Simulation Cap (PC) :</label>
+      <input type="range" id="sim-heading" min="0" max="360" value="0" />
+    </div>
+  </section>
+
+  <!-- ZONE BASSE : Carte Leaflet -->
+  <section id="map-container">
+    <div id="map"></div>
+  </section>
+
+  <!-- Librairies externes -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Modules du projet -->
+  <script src="js/geo.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/compass3d.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
