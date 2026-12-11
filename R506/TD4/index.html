@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>TD4 - AR Géolocalisée (Three.js)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <video id="camera" autoplay playsinline muted></video>
+
+  <canvas id="ar-canvas"></canvas>
+
+  <div id="hud">
+    <div id="cap">Cap : --°</div>
+    <div id="gps">GPS : En attente...</div>
+    <div id="info">Touchez un objet 3D pour voir sa distance</div>
+  </div>
+
+  <button id="start-btn">Démarrer l'AR</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
