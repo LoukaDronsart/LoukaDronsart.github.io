@@ -23,11 +23,12 @@ let heading = 0;
 let objectsCreated = false;
 const arObjects = [];
 
-function createGeolocatedObjects(lat, lon) {
+function createGeolocatedObjects() {
   const pois = [
-    { name: "Cube Nord", lat: lat + 0.00015, lon: lon, color: 0xff3b30, type: "box" },
-    { name: "Sphère Est", lat: lat, lon: lon + 0.00018, color: 0x34c759, type: "sphere" },
-    { name: "Pyramide Sud-Ouest", lat: lat - 0.00012, lon: lon - 0.00012, color: 0x007aff, type: "cone" }
+    { name: "IUT Sophia Antipolis", lat: 43.61517, lon: 7.07151, color: 0xff3b30, type: "box" },
+    { name: "Nice (Place Masséna)", lat: 43.69705, lon: 7.27026, color: 0x007aff, type: "sphere" },
+    { name: "Musée Fernand Léger (Biot)", lat: 43.62720, lon: 7.08212, color: 0x34c759, type: "cone" },
+    { name: "Fort Carré (Antibes)", lat: 43.59029, lon: 7.12719, color: 0xffcc00, type: "box" }
   ];
 
   pois.forEach((poi) => {
@@ -54,9 +55,13 @@ function updateObjectsPositions() {
   arObjects.forEach((mesh) => {
     const dNorth = (mesh.userData.lat - userLat) * 111320;
     const dEast = (mesh.userData.lon - userLon) * 111320 * Math.cos(userLat * Math.PI / 180);
+    const realDistance = Math.hypot(dNorth, dEast);
 
-    mesh.position.set(dEast, 0, -dNorth);
-    mesh.userData.distance = Math.round(Math.hypot(dNorth, dEast));
+    const displayDistance = Math.min(realDistance, 20);
+    const ratio = realDistance > 0 ? displayDistance / realDistance : 0;
+
+    mesh.position.set(dEast * ratio, 0, -dNorth * ratio);
+    mesh.userData.distance = Math.round(realDistance);
   });
 }
 
@@ -139,7 +144,9 @@ window.addEventListener("pointerdown", (event) => {
   if (hits.length > 0) {
     const obj = hits[0].object;
     obj.material.color.setHex(Math.random() * 0xffffff);
-    infoEl.textContent = `${obj.userData.name} — à environ ${obj.userData.distance} m`;
+    const d = obj.userData.distance;
+    const distText = d >= 1000 ? `${(d / 1000).toFixed(2)} km` : `${d} m`;
+    infoEl.textContent = `${obj.userData.name} — à ${distText}`;
   }
 });
 
